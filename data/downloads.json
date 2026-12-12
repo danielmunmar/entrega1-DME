@@ -1,0 +1,50 @@
+{
+  "madrid_cultural_raw.csv": {
+    "dataset": "https://datos.madrid.es/dataset/206974-0-agenda-eventos-culturales-100",
+    "download_url": "https://datos.madrid.es/dataset/206974-0-agenda-eventos-culturales-100/resource/206974-4-agenda-eventos-culturales-100-csv/download/206974-0-agenda-eventos-culturales-100.csv",
+    "description": "Actividades culturales y de ocio municipal en los próximos 100 días. ",
+    "source_modified": "2026-11-05T19:40:36.641491Z",
+    "downloaded_at": "2026-11-06T15:19:01.514428+00:00",
+    "sha256": "4d426b1301b5a60415c869fe160b4aa5dfc4aa600183020456baabaa76fc748d"
+  },
+  "senior_centres_raw.csv": {
+    "dataset": "https://datos.madrid.es/dataset/200337-0-centros-mayores",
+    "download_url": "https://datos.madrid.es/dataset/200337-0-centros-mayores/resource/200337-2-centros-mayores-csv/download/200337-0-centros-mayores.csv",
+    "description": "Centros Municipales de Mayores. ",
+    "source_modified": "2026-10-14T18:32:41.782687Z",
+    "downloaded_at": "2026-10-15T11:08:06.039926+00:00",
+    "sha256": "c60f8bdd2f96b2ee330505cc7de5029059963ac4c7ddd7ba4c98c8c4bfb50783"
+  },
+  "senior_areas_raw.csv": {
+    "dataset": "https://datos.madrid.es/dataset/200637-0-areas-mayores",
+    "download_url": "https://datos.madrid.es/dataset/200637-0-areas-mayores/resource/200637-3-areas-mayores/download/200637_20261015_054312.csv",
+    "description": "Áreas de actividades para mayores. 2026",
+    "source_modified": "2026-10-15T05:43:12.772800Z",
+    "downloaded_at": "2026-10-15T11:08:06.621583+00:00",
+    "sha256": "2d38a7c468732a9d341463d6dee5a970228d89f320e0009b8277d4cdd606e2ba"
+  },
+  "senior_equipment_raw.csv": {
+    "dataset": "https://datos.madrid.es/dataset/300395-0-mobiliario-urbano-mayores",
+    "download_url": "https://datos.madrid.es/dataset/300395-0-mobiliario-urbano-mayores/resource/300395-1-mobiliario-urbano-mayores/download/300395_20261015_055907.csv",
+    "description": "Juegos en áreas actividades de mayores. 2026",
+    "source_modified": "2026-10-15T05:59:07.190534Z",
+    "downloaded_at": "2026-10-15T11:08:07.478084+00:00",
+    "sha256": "ddc8cf0b006e22e8de7a358ac145b35f80d0d06f9cf856a9cd51f4c215f635aa"
+  },
+  "sports_areas_raw.csv": {
+    "dataset": "https://datos.madrid.es/dataset/300390-0-areas-deportivas",
+    "download_url": "https://datos.madrid.es/dataset/300390-0-areas-deportivas/resource/300390-0-areas-deportivas/download/300390_20261015_055851.csv",
+    "description": "Áreas de actividades deportivas. 2026",
+    "source_modified": "2026-10-15T05:58:51.084735Z",
+    "downloaded_at": "2026-10-15T11:08:07.955524+00:00",
+    "sha256": "b057bb7e9da82931547ebb8ed139778e0d894e1755340341f780224190fd2c83"
+  },
+  "madrid_agenda_raw.csv": {
+    "dataset": "https://datos.madrid.es/dataset/300107-0-agenda-actividades-eventos",
+    "download_url": "https://datos.madrid.es/dataset/300107-0-agenda-actividades-eventos/resource/300107-2-agenda-actividades-eventos-csv/download/300107-0-agenda-actividades-eventos.csv",
+    "description": "Agenda de actividades y eventos. ",
+    "source_modified": "2026-11-05T19:47:29.538173Z",
+    "downloaded_at": "2026-11-06T15:18:48.255725+00:00",
+    "sha256": "b9b3e53d58a68f99cb31f7a6d516e00830b3ef20e4c2e04b50df690451845353"
+  }
+}

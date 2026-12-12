@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#125f50">
+  <title>Ficha del lugar — ViveTuMunicipio</title>
+  <meta name="description" content="Conoce las fuentes oficiales y los criterios de las propuestas de ViveTuMunicipio.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="design.css">
+</head>
+<body class="place-detail-page">
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="site-header">
+    <a class="brand" href="index.html#top" aria-label="ViveTuMunicipio, inicio">
+      <span class="brand-mark" aria-hidden="true">♥</span>
+      <span class="brand-copy"><strong>ViveTuMunicipio</strong><small>Planes cerca de ti</small></span>
+    </a>
+    <nav aria-label="Navegación principal">
+      <a class="nav-link" href="index.html#planner">Actividades</a>
+      <a class="nav-link" href="index.html#places-section">Lugares</a>
+      <a class="nav-link" href="fuentes.html">Fuentes</a>
+      <a class="nav-link header-plans" href="index.html#my-plans"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>Mis planes</span></a>
+    </nav>
+    <div class="header-accessibility" role="group" aria-label="Opciones de accesibilidad">
+      <button id="contrast" class="contrast-button" aria-pressed="false" type="button"><span aria-hidden="true">◐</span> Contraste alto</button>
+      <button id="text-size" class="contrast-button" type="button" aria-pressed="false">Texto grande</button>
+    </div>
+  </header>
+
+  <main id="main" class="place-page">
+    <a class="place-back" href="index.html#places-section">← Explorar lugares y recursos</a>
+    <p id="detail-status" role="status">Cargando ficha del lugar…</p>
+    <article id="place-detail" hidden></article>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="index.html#top"><span class="brand-mark" aria-hidden="true">♥</span><span class="brand-copy"><strong>ViveTuMunicipio</strong><small>Planes cerca de ti</small></span></a><p>Un proyecto para conectar personas con su entorno.</p><a href="#main">Volver arriba ↑</a></footer>
+  <script src="accessibility.js"></script>
+  <script src="centre-ui.js"></script>
+  <script src="place-detail.js"></script>
+</body>
+</html>

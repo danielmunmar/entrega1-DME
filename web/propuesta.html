@@ -1,0 +1,55 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ViveTuMunicipio · Plan y distritos</title><link rel="stylesheet" href="vendor/leaflet/leaflet.css"><link rel="stylesheet" href="propuesta.css?v=publico-2"><script src="vendor/leaflet/leaflet.js" defer></script><script src="travel.js" defer></script><script src="propuesta.js?v=publico-3" defer></script><script src="accessibility.js" defer></script></head><body><header class="app-header"><a class="app-brand" href="index.html"><span class="app-brand-icon" aria-hidden="true">♥</span><span><strong>ViveTuMunicipio</strong><small>Planes cerca de ti</small></span></a><nav aria-label="Navegación principal"><a href="#plan" aria-current="page">Plan semanal</a><a href="index.html#planner">Actividades</a><a href="index.html#places-section">Lugares</a><a href="#territorio">Distritos</a><a href="fuentes.html">Fuentes</a><a href="index.html#my-plans">Mis planes</a></nav><div class="reading-controls" role="group" aria-label="Facilitar la lectura"><button id="text-size" type="button" aria-pressed="false">Texto grande</button><button id="contrast" type="button" aria-pressed="false">Contraste alto</button></div></header><main><section id="plan" aria-labelledby="plan-title">
+  <h1 id="plan-title">Prepara tu semana cerca de casa</h1>
+  <p>Busca actividades en Madrid para los próximos siete días. Puedes cambiar las opciones cuando quieras.</p>
+  <div class="plan-step">
+    <h2><span class="step-number" aria-hidden="true">1</span> ¿Desde dónde sales?</h2>
+    <form id="search">
+      <label>Tu dirección o un lugar cercano<input id="address" required maxlength="200" autocomplete="street-address" placeholder="Calle y número, o una plaza cercana" aria-describedby="address-help"></label>
+      <button>Buscar dirección</button>
+    </form>
+    <p id="address-help" class="muted">Revisa la calle y el número antes de elegir. También puedes buscar un centro o una plaza cercana.</p>
+    <div id="locations" aria-live="polite"></div>
+    <p id="selected-location" class="selected-location" hidden></p>
+    <details id="manual-location"><summary>Introducir una ubicación con coordenadas</summary>
+      <p class="muted">Usa esta opción solo si conoces las coordenadas. Las direcciones se buscan arriba.</p>
+      <div class="grid"><label>Latitud<input id="lat" type="number" step="any" form="preferences"></label><label>Longitud<input id="lon" type="number" step="any" form="preferences"></label></div>
+    </details>
+    <p class="muted">La búsqueda utiliza servicios externos. <a href="fuentes.html">Ver cómo se usan los datos de ubicación</a>.</p>
+  </div>
+  <div class="plan-step">
+    <h2><span class="step-number" aria-hidden="true">2</span> ¿Cuándo y a qué distancia?</h2>
+    <form id="preferences">
+      <div class="grid main-choices">
+        <label>Semana desde<input id="start" type="date" required aria-describedby="start-readable"><span id="start-readable" class="muted date-readable"></span></label>
+        <label>Distancia máxima desde donde sales<select id="radius"><option value="1">Hasta 1 km</option><option value="2" selected>Hasta 2 km</option><option value="3">Hasta 3 km</option><option value="5">Hasta 5 km</option><option value="10">Hasta 10 km</option><option value="30">Hasta 30 km</option></select></label>
+        <label>Público de la actividad<select id="audience" aria-describedby="audience-hint audience-help"><option value="todos">Todas las actividades</option><option value="mayores">Dirigidas a mayores</option><option value="general">Público general</option></select></label>
+      </div>
+      <p id="distance-hint" class="muted">La distancia se calcula por el camino a pie. Los minutos son orientativos.</p>
+      <p id="audience-hint" class="muted">Si tienes dudas, deja «Todas las actividades». Te avisaremos cuando no se indique para qué edades es una actividad.</p>
+<div class="audience-help weekly-control" id="audience-help" aria-label="Qué significa el público de la actividad"><p><strong>Dirigidas a mayores:</strong> pensadas para personas mayores, según la información de la actividad o del centro.</p><p><strong>Público general:</strong> para personas de distintas edades, también mayores.</p><p><strong>Público no especificado:</strong> no se indican las edades. Pregunta al centro si puedes participar.</p><p>El plan semanal excluye las actividades identificadas como infantiles. Antes de ir, confirma si hay plazas y si necesitas apuntarte.</p></div>
+      <details id="more-options" class="more-options"><summary>Elegir horario, intereses y otras opciones <span id="extra-filter-summary">Opcional</span></summary>
+        <div class="grid">
+          <label>Actividades al día<select id="daily"><option value="2">Hasta dos, si hay disponibles</option><option value="1">Hasta una</option></select></label>
+          <label>Horario<select id="moment"><option value="cualquiera">Mañana o tarde</option><option value="manana">Solo por la mañana</option><option value="tarde">Solo por la tarde</option></select></label>
+          <label>Cómo medir la distancia<select id="distance-mode"><option value="walking">Por el camino a pie</option><option value="straight">En línea recta</option></select></label>
+        </div>
+        <p class="muted">Los tiempos a pie son orientativos. El recorrido no garantiza que no haya escalones.</p>
+        <fieldset><legend>¿Qué te apetece hacer?</legend><p class="muted">Si no marcas nada, buscaremos actividades de todos los tipos.</p><div id="interests" class="checks"></div></fieldset>
+        <div class="checks"><label><input id="accessible" type="checkbox"> Solo lugares que indican accesibilidad</label><label><input id="step-free" type="checkbox"> Solo entradas sin escalones indicadas expresamente</label><label><input id="free" type="checkbox"> Solo actividades gratuitas</label></div><p class="muted">Que un lugar indique accesibilidad no confirma que su entrada o el camino no tengan escalones. Si necesitas evitarlos, consulta al centro antes de ir.</p>
+      </details>
+      <p id="options-note" class="muted" role="status" hidden></p><div class="create-plan-action"><button id="create-plan">Buscar mi plan semanal</button><p class="muted">Se mantienen tus opciones. No hace falta rellenarlas todas.</p></div>
+    </form>
+  </div>
+  <div id="plan-results" hidden tabindex="-1" aria-labelledby="results-title">
+    <h2 id="results-title">Tu semana</h2>
+    <p id="plan-status" role="status"></p><p id="applied-audience" class="applied-audience"></p><div id="weather-change-note" hidden></div>
+    <div id="empty-help" hidden></div>
+    <div id="week" class="week"></div>
+    <div id="plan-map"></div>
+    <div id="centre"></div>
+    <div id="services" class="weather-panel" aria-labelledby="weather-title"><h3 id="weather-title">El tiempo para tu semana</h3></div>
+    <details id="excluded-details"><summary>Actividades descartadas por el tiempo o el aire</summary><div id="excluded"></div></details>
+    <details class="plan-export"><summary>Descargar los datos de este plan</summary><button id="export-plan" hidden>Descargar plan (JSON)</button></details>
+  </div>
+</section>
+<section id="territorio"><h2>Oferta y necesidad por distrito</h2><p>Se cruzan actividades, centros y demografía por el código de los 21 distritos. El indicador cuenta actividades de la agenda de todos los públicos. La agenda cubre solo parte de la programación de Madrid.</p><form id="period"><label>Desde <input id="from" type="date" required></label><label>Hasta (sin incluir) <input id="until" type="date" required></label><label>Mapa y gráfico <select id="metric"><option value="actividades_por_1000">Actividades de todos los públicos por 1.000 mayores</option><option value="centros_por_1000">Centros por 1.000 mayores</option><option value="indice_necesidad">Índice de necesidad</option><option value="actividades">Actividades disponibles</option><option value="centros">Centros de mayores</option></select></label><button>Actualizar</button></form><p id="territory-status" role="status"></p><div id="district-map"></div><h3>Comparación de distritos</h3><div id="chart"></div><div class="scroll"><table><caption>Datos integrados por distrito</caption><thead><tr><th>Distrito</th><th>Actividades</th><th>Centros</th><th>Mayores 65+</th><th>Mayores solos 65+</th><th>Actividades/1.000</th><th>Centros/1.000</th><th>Índice</th></tr></thead><tbody id="districts"></tbody></table></div><p id="method"></p><button id="export-territory" hidden>Descargar datos integrados (CSV)</button></section></main><footer>Fuentes: Ayuntamiento de Madrid · AEMET · Geocodificación Photon / © OpenStreetMap contributors. La clasificación interior/exterior puede ser inferida; confirma los detalles con el organizador.</footer></body></html>

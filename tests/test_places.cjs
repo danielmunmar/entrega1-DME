@@ -1,0 +1,9 @@
+const {JSDOM}=require('jsdom');const fs=require('node:fs');const assert=require('node:assert/strict');
+const fixture={id:'centro-test',nombre:'Centro de prueba',municipio:'Madrid',tipo:'Centro municipal de mayores',equipamiento:'Texto completo. Cafetería y biblioteca.',horario:'Lunes a viernes de 9 a 20',telefono:'910 000 000',url_fuente:'https://example.org/centro',equipamiento_en_direccion:[{nombre:'Equipo',equipamiento:'Modelo',estado:'Publicado',url_fuente:'https://example.org/equipo'}]};
+async function run(query,fail=false){const d=new JSDOM(fs.readFileSync('web/lugar.html','utf8'),{url:'http://localhost/lugar.html'+query,runScripts:'outside-only'});const w=d.window;w.fetch=async url=>{if(fail)throw Error('offline');return {ok:true,json:async()=>url==='centre-tags.json'?{centres:{}}:{places:[fixture]}};};w.eval(fs.readFileSync('web/centre-ui.js','utf8'));w.eval(fs.readFileSync('web/place-detail.js','utf8'));await new Promise(r=>setTimeout(r,30));return d;}
+(async()=>{
+ let d=await run('?id=centro-test&municipio=Madrid');assert.equal(d.window.document.querySelector('#place-detail').hidden,false);const text=d.window.document.querySelector('#place-detail').textContent;for(const value of [fixture.equipamiento,fixture.horario,fixture.telefono,'Modelo'])assert(text.includes(value));d.window.close();
+ d=await run('?id=missing');assert(d.window.document.querySelector('#detail-status').textContent.includes('No encontramos'));d.window.close();
+ d=await run('');assert(d.window.document.querySelector('#detail-status').textContent.includes('Falta el identificador'));d.window.close();
+ d=await run('?id=centro-test',true);assert(d.window.document.querySelector('#detail-status button'));d.window.close();console.log('Place detail checks passed: full text, equipment, unknown/missing ID and network error.');
+})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,0 +1,37 @@
+const assert=require('assert');
+const fs=require('fs');
+const {JSDOM}=require('jsdom');
+const path=require('path');
+(async()=>{
+ const html=fs.readFileSync(path.join(__dirname,'../web/propuesta.html'),'utf8');
+ const js=fs.readFileSync(path.join(__dirname,'../web/propuesta.js'),'utf8');
+ const dom=new JSDOM(html,{url:'http://127.0.0.1:8004/propuesta.html#territorio',runScripts:'outside-only',pretendToBeVisual:true});
+ const w=dom.window;
+ const territory=await fetch('http://127.0.0.1:8004/api/territory').then(r=>r.json());
+ w.fetch=async (url,opts)=>{
+  let data;
+  if(url.includes('/api/options'))data={intereses:['cultura']};
+  else if(url.includes('/api/territory'))data=territory;
+  else if(url.includes('/api/geocode'))data={status:'live',data:[{lat:40.42,lon:-3.7,label:'Ubicación <segura>'}]};
+  else if(url.includes('/api/weekly-plan'))data={count:0,note:'Sin oferta',origin:{lat:40.42,lon:-3.7},services:{weather:{status:'unavailable'},air:{status:'cache'},alerts:{status:'unavailable'}},days:Array.from({length:7},(_,i)=>({date:`2027-01-${String(i+1).padStart(2,'0')}`,activities:[]})),excluded:[],nearest_centre:null};
+  else throw Error('Unexpected URL '+url);
+  return {ok:true,json:async()=>data};
+ };
+ w.HTMLElement.prototype.scrollIntoView=function(){};
+ w.eval(js);
+ await new Promise(r=>setTimeout(r,80));
+ assert.equal(w.document.querySelectorAll('#districts tr').length,21);
+ assert.equal(w.document.querySelectorAll('#district-map svg path').length,21);
+ assert.equal(w.document.querySelectorAll('#chart .bar-row').length,21);
+ w.document.getElementById('address').value='Madrid';
+ w.document.getElementById('search').requestSubmit();await new Promise(r=>setTimeout(r,30));
+ w.document.querySelector('#locations button').click();
+ assert.equal(w.document.getElementById('lat').value,'40.42');
+ assert.equal(w.document.querySelectorAll('#locations segura').length,0);
+ w.document.getElementById('preferences').requestSubmit();await new Promise(r=>setTimeout(r,30));
+ assert.equal(w.document.querySelectorAll('#week .day').length,7);
+ assert(w.document.getElementById('services').textContent.includes('No disponible'));
+ assert.equal(w.document.getElementById('export-plan').hidden,false);
+ console.log('Nueva vista: 21 distritos, mapa, gráfico, selección de ubicación, siete días vacíos y estado de servicios correctos.');
+ dom.window.close();
+})().catch(e=>{console.error(e);process.exit(1)});

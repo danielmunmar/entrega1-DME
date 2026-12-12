@@ -1,0 +1,1 @@
+{"private":true,"scripts":{"test":"node --test tests/test_plans.cjs tests/test_places.cjs tests/test_tag_filters.cjs"},"devDependencies":{"jsdom":"^29.0.0"}}

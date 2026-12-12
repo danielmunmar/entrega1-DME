@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#125f50">
+  <title>Fuentes y criterios — ViveTuMunicipio</title>
+  <meta name="description" content="Conoce las fuentes oficiales y los criterios de las propuestas de ViveTuMunicipio.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="design.css">
+</head>
+<body class="sources-page">
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="site-header">
+    <a class="brand" href="index.html#top" aria-label="ViveTuMunicipio, inicio">
+      <span class="brand-mark" aria-hidden="true">♥</span>
+      <span class="brand-copy"><strong>ViveTuMunicipio</strong><small>Planes cerca de ti</small></span>
+    </a>
+    <nav aria-label="Navegación principal">
+      <a class="nav-link" href="propuesta.html#plan">Plan semanal</a>
+      <a class="nav-link" href="propuesta.html#territorio">Distritos</a>
+      <a class="nav-link" href="index.html#planner">Actividades</a>
+      <a class="nav-link" href="index.html#places-section">Lugares</a>
+      <a class="nav-link active" href="fuentes.html" aria-current="page">Fuentes</a>
+      <a class="nav-link header-plans" href="index.html#my-plans"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>Mis planes</span></a>
+    </nav>
+    <div class="header-accessibility" role="group" aria-label="Opciones de accesibilidad">
+      <button id="contrast" class="contrast-button" aria-pressed="false" type="button"><span aria-hidden="true">◐</span> Contraste alto</button>
+      <button id="text-size" class="contrast-button" type="button" aria-pressed="false">Texto grande</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="sources-intro">
+      <a class="back-link" href="index.html#planner">← Volver a las actividades</a>
+      <p class="eyebrow">INFORMACIÓN CON TRANSPARENCIA</p>
+      <h1>De dónde salen tus planes</h1>
+      <p>Conoce los datos públicos que usamos, qué información aporta cada fuente y cómo elegimos las propuestas para tu semana.</p>
+      <div class="source-intro-badges"><span>Fuentes oficiales</span><span>Información trazable</span><span>Criterios abiertos</span></div>
+    </section>
+    <section class="sources-content" aria-labelledby="datasets-title">
+      <div class="results-heading"><div><p class="eyebrow">NUESTROS DATOS</p><h2 id="datasets-title">Fuentes que puedes consultar</h2></div></div>
+      <p class="section-description">Aquí se distinguen las fuentes de la propuesta, los catálogos complementarios y los proveedores añadidos para buscar direcciones, mostrar calles y calcular recorridos. La disponibilidad de los servicios se muestra al generar el plan.</p>
+      <div id="source-list" class="source-grid" aria-live="polite">Cargando fuentes…</div>
+      <details class="method-panel">
+        <summary>Cómo elegimos las actividades y qué debes tener en cuenta</summary>
+        <div class="method-body"><p>Usamos datos públicos oficiales. Los nombres, fechas, horas, lugares, precios y enlaces proceden de las fuentes. Las categorías, los intereses y la afinidad son orientaciones de ViveTuMunicipio, inferidas a partir del texto; no son etiquetas oficiales ni garantizan que una actividad sea adecuada para cada persona.</p><p>Solo proponemos eventos con fecha y hora, sin crear repeticiones. El plan semanal por cercanía incluye hasta una o dos actividades diarias, según lo elegido y las sesiones publicadas; puede dejar días vacíos. El buscador de actividades del catálogo ofrece hasta tres recomendaciones. No se inventan sesiones ni horarios. Si falta la hora de fin, reservamos ese día para una sola propuesta. Entre centros distintos dejamos 60 minutos, sin calcular el viaje. Las otras opciones pueden coincidir con el plan. Gratuita significa que la fuente lo indica expresamente; puede requerir inscripción. Confirma los detalles antes de acudir.</p><p>La oferta anual de talleres no incluye fechas, horarios ni lugares de sesiones. Los lugares y equipamientos se consultan aparte. El centro de mayores más cercano se muestra como recurso fijo, sin inventarle sesiones.</p></div>
+      </details>
+    </section>
+    <section class="sources-content" aria-labelledby="tools-title"><h2 id="tools-title">Herramientas utilizadas</h2><p>Leaflet dibuja el mapa interactivo; no es una fuente de actividades. NumPy y pandas calculan distancias y agregaciones; openpyxl lee el Excel. Los catálogos integrados se consultan desde MongoDB o desde los archivos CSV y GeoJSON incluidos.</p><p><a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer">Documentación de Leaflet ↗</a></p></section>
+    <section id="almacenamiento" class="sources-content" aria-labelledby="storage-title">
+      <h2 id="storage-title">Almacenamiento de datos</h2>
+      <div id="storage-status" aria-live="polite">Consultando el almacén…</div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="index.html#top"><span class="brand-mark" aria-hidden="true">♥</span><span class="brand-copy"><strong>ViveTuMunicipio</strong><small>Planes cerca de ti</small></span></a><p>Un proyecto para conectar personas con su entorno.</p><a href="#main">Volver arriba ↑</a></footer>
+  <script src="accessibility.js"></script>
+  <script src="sources.js?v=storage-2"></script>
+</body>
+</html>

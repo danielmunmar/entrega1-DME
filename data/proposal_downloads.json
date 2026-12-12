@@ -1,0 +1,17 @@
+{
+  "padron_raw.csv": {
+    "url": "https://datos.madrid.es/dataset/200076-0-padron/resource/200076-2-padron-csv/download/200076-2-padron-csv.csv",
+    "downloaded_at": "2026-11-06T15:16:33.983439+00:00",
+    "sha256": "1d4622efbcf32d10005ea1c4041be209055bf44447f01b9e5cae571e2cc65192"
+  },
+  "solos_raw.xlsx": {
+    "url": "https://www.madrid.es/UnidadesDescentralizadas/UDCEstadistica/Nuevaweb/Demograf%C3%ADa%20y%20poblaci%C3%B3n/Cifras%20de%20poblaci%C3%B3n/PMH/Caracter%C3%ADsticas/Hogares/C14150926.xlsx",
+    "downloaded_at": "2026-11-06T15:16:40.131319+00:00",
+    "sha256": "4e4eadefadeb7fb50eb0473d449b2fcb28df3b9893fb38c95a7faf51f846362e"
+  },
+  "districts_raw.kml": {
+    "url": "https://geoportal.madrid.es/fsdescargas/IDEAM_WBGEOPORTAL/LIMITES_ADMINISTRATIVOS/Distritos/distritos.kml",
+    "downloaded_at": "2026-11-06T15:18:22.933896+00:00",
+    "sha256": "47e7b3ebd43eee6914b6f0f4dbc50d0450b1824fde707d70a30ad76f7fca7ba2"
+  }
+}
